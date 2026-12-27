@@ -12,8 +12,8 @@ func TestShouldMask(t *testing.T) {
 		value string
 		want  bool
 	}{
-		{"POSTGRES16_PASSWORD", "abc", true},
-		{"POSTGRES16_PASSWORD", "ab", false},
+		{"SHARED_PG_PASSWORD", "abc", true},
+		{"SHARED_PG_PASSWORD", "ab", false},
 		{"DEBUG", "true", false},
 		{"DEBUG", "FALSE", false},
 		{"PORT", "5432", false},
