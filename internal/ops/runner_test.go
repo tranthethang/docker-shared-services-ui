@@ -132,7 +132,7 @@ func setupRepo(t *testing.T, files map[string]string) string {
 func TestRunnerSingleAndBusy(t *testing.T) {
 	dir := setupRepo(t, map[string]string{
 		".env":          "API_SECRET=super-secret-token\n",
-		"postgres/.env": "POSTGRES16_PASSWORD=Str0ng!PostgresPW\n",
+		"postgres/.env": "SHARED_PG_PASSWORD=Str0ng!PostgresPW\n",
 		"zitadel/.env":  "ZITADEL_MASTERKEY=0123456789abcdef0123456789abcdef\nZITADEL_ADMIN_PASSWORD=Str0ng!ZitadelPW\n",
 	})
 

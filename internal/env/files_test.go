@@ -58,14 +58,14 @@ func TestCheckCreateAndMergeEnv(t *testing.T) {
 
 func TestFillSharedPasswordAndForce(t *testing.T) {
 	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, ".env"), []byte("DSS_SHARED_PASSWORD=\nPOSTGRES16_PASSWORD=\n"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, ".env"), []byte("DSS_SHARED_PASSWORD=\nSHARED_PG_PASSWORD=\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	pgDir := filepath.Join(dir, "postgres")
 	if err := os.MkdirAll(pgDir, 0o750); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(pgDir, ".env"), []byte("POSTGRES16_PASSWORD=CustomKeep123!@#\n"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(pgDir, ".env"), []byte("SHARED_PG_PASSWORD=CustomKeep123!@#\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
@@ -80,7 +80,7 @@ func TestFillSharedPasswordAndForce(t *testing.T) {
 	if reason := ValidatePasswordStrength(pw); reason != "" {
 		t.Fatalf("generated password weak: %s", reason)
 	}
-	kept, _ := stack.ReadEnvValue(filepath.Join(pgDir, ".env"), "POSTGRES16_PASSWORD")
+	kept, _ := stack.ReadEnvValue(filepath.Join(pgDir, ".env"), "SHARED_PG_PASSWORD")
 	if kept != "CustomKeep123!@#" {
 		t.Fatalf("custom password overwritten without force: got %q", kept)
 	}
@@ -88,7 +88,7 @@ func TestFillSharedPasswordAndForce(t *testing.T) {
 	if _, err := FillSharedPassword(dir, "NewStrongPass!12345", true, nil); err != nil {
 		t.Fatal(err)
 	}
-	forced, _ := stack.ReadEnvValue(filepath.Join(pgDir, ".env"), "POSTGRES16_PASSWORD")
+	forced, _ := stack.ReadEnvValue(filepath.Join(pgDir, ".env"), "SHARED_PG_PASSWORD")
 	if forced != "NewStrongPass!12345" {
 		t.Fatalf("expected forced password update, got %q", forced)
 	}

@@ -26,10 +26,10 @@ func TestPrerequisiteProblems(t *testing.T) {
 	t.Run("legacy Password102! rejected", func(t *testing.T) {
 		dir := t.TempDir()
 		writeEnv(t, filepath.Join(dir, ".env"), "DOMAIN=sandbox.localhost\n")
-		writeEnv(t, filepath.Join(dir, "postgres", ".env"), "POSTGRES16_PASSWORD=Password102!\n")
+		writeEnv(t, filepath.Join(dir, "postgres", ".env"), "SHARED_PG_PASSWORD=Password102!\n")
 		probs := PrerequisiteProblems(dir, []string{"postgres"})
-		if len(probs) != 1 || probs[0].Code != "invalid_env_var" || probs[0].Key != "POSTGRES16_PASSWORD" {
-			t.Fatalf("got %+v, want invalid_env_var for POSTGRES16_PASSWORD", probs)
+		if len(probs) != 1 || probs[0].Code != "invalid_env_var" || probs[0].Key != "SHARED_PG_PASSWORD" {
+			t.Fatalf("got %+v, want invalid_env_var for SHARED_PG_PASSWORD", probs)
 		}
 	})
 
